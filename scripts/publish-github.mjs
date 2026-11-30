@@ -7,8 +7,8 @@
  * commit, no history rewriting, no force-push.
  *
  * Usage:
- *   GITHUB_TOKEN=... node scripts/publish-github.mjs --repo dsh-loan-cal --dry-run
- *   GITHUB_TOKEN=... node scripts/publish-github.mjs --repo dsh-loan-cal --push
+ *   GITHUB_TOKEN=... node scripts/publish-github.mjs --repo dsh-response-injector --dry-run
+ *   GITHUB_TOKEN=... node scripts/publish-github.mjs --repo dsh-response-injector --push
  *
  * Flags:
  *   --repo <name>     repository name (default: package.json name)
@@ -19,7 +19,7 @@
  *
  * The token needs the `repo` scope. It is never printed.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const API = 'https://api.github.com';
@@ -46,7 +46,7 @@ if (token === '' && !dryRun) {
 const headers = {
   authorization: `Bearer ${token}`,
   accept: 'application/vnd.github+json',
-  'user-agent': 'dsh-loan-cal-publisher',
+  'user-agent': 'dsh-response-injector-publisher',
   'content-type': 'application/json',
 };
 
@@ -70,7 +70,7 @@ async function call(method, path, body) {
 
 /** Everything that belongs in the repository, and nothing that does not. */
 function collectFiles(root) {
-  const skip = new Set(['.git', 'node_modules', '.npmcache', 'asar-out']);
+  const skip = new Set(['.git', 'node_modules', '.npmcache', '.npmrc']);
   const files = [];
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -135,7 +135,7 @@ for (const file of files) {
 
 const treeResult = await call('POST', `/repos/${owner}/${repoName}/git/trees`, { tree });
 const commit = await call('POST', `/repos/${owner}/${repoName}/git/commits`, {
-  message: `${pkg.name} ${pkg.version}\n\nInitial public release: six loan tools, zero runtime dependencies.\n`,
+  message: `${pkg.name} ${pkg.version}\n\nInitial release: canned replies without a model call.\n`,
   tree: treeResult.sha,
   parents,
 });
