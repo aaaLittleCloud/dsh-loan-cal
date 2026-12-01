@@ -1,27 +1,26 @@
 {
-  "name": "dsh-response-injector",
-  "version": "0.1.2",
-  "description": "Arm a canned reply for the next user turn in DeepSeek Harness: it is returned verbatim without calling the model. Simple mode adds a bar under the composer; free mode stages thinking, code, file and skill steps like Scratch blocks. Zero runtime dependencies.",
+  "name": "dsh-loan-cal",
+  "version": "0.1.1",
+  "description": "Six strict-convention loan tools for DeepSeek Harness: real APR from installment fees, amortisation schedules, bank-statement audits, prepayment break-even, offer comparison and LPR repricing. Zero runtime dependencies. · 严格口径的借贷计算插件：六个工具覆盖分期年化、摊还表、计划表审计、提前还款、方案对比与 LPR 重定价；零运行时依赖。",
   "type": "module",
   "main": "index.js",
   "author": "aaaLittleCloud",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aaaLittleCloud/dsh-response-injector.git"
+    "url": "git+https://github.com/aaaLittleCloud/dsh-loan-cal.git"
   },
-  "homepage": "https://github.com/aaaLittleCloud/dsh-response-injector#readme",
+  "homepage": "https://github.com/aaaLittleCloud/dsh-loan-cal#readme",
   "bugs": {
-    "url": "https://github.com/aaaLittleCloud/dsh-response-injector/issues"
+    "url": "https://github.com/aaaLittleCloud/dsh-loan-cal/issues"
   },
   "exports": {
     ".": "./index.js",
-    "./client": "./client/client.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
   "files": [
     "index.js",
-    "client",
+    "lib",
     "cordis.patch.yml",
     "README.md",
     "README-zh.md",
@@ -31,16 +30,19 @@
     "dsh": ">=0.2.0"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "check": "node scripts/selfcheck.mjs"
   },
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
-    "inject",
-    "canned-reply",
-    "mock-response",
-    "offline"
+    "loan",
+    "apr",
+    "irr",
+    "amortization",
+    "prepayment",
+    "finance"
   ],
   "license": "MIT",
   "publishConfig": {
@@ -50,12 +52,6 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "inject": [
-        "@deepseek-ai/dsh-client-connection"
-      ],
-      "platform": "web"
     }
   }
 }
