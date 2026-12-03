@@ -1,6 +1,6 @@
 # dsh-loan-cal
 
-**English** | [中文](README-zh.md)
+**English** | [中文](README.zh-CN.md)
 
 Strict-convention loan math for DeepSeek Harness. Six tools, zero dependencies.
 
@@ -33,7 +33,7 @@ design.
 
 Results tables, conclusions and warnings are **Chinese** — a person reads them. Tool names,
 `description`s, parameter docs and error messages are **English** — the model acts on them.
-Documentation is bilingual: this file and [README-zh.md](README-zh.md).
+Documentation is bilingual: this file and [README.zh-CN.md](README.zh-CN.md).
 
 ## Conventions
 
